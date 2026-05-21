@@ -1,0 +1,59 @@
+<%- include('layout', { body: `
+<h2 class="mb-4">Create New Ticket</h2>
+<form action="/tickets" method="POST">
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Booking Reference</label>
+      <input type="text" class="form-control" name="bookingRef" placeholder="e.g. CA-2026-78901" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Flight Number</label>
+      <input type="text" class="form-control" name="flightNumber" placeholder="e.g. CA-451" required>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Passenger Name</label>
+      <input type="text" class="form-control" name="passengerName" placeholder="Full name" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" name="email" placeholder="email@example.com" required>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Category</label>
+      <select class="form-select" name="category">
+        <option value="Booking">Booking</option>
+        <option value="Baggage">Baggage</option>
+        <option value="Refund">Refund</option>
+        <option value="Flight Change">Flight Change</option>
+        <option value="Complaint">Complaint</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Priority</label>
+      <select class="form-select" name="priority">
+        <option value="Low">Low</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="High">High</option>
+        <option value="Urgent">Urgent</option>
+      </select>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Subject</label>
+    <input type="text" class="form-control" name="subject" placeholder="Brief summary of the issue" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea class="form-control" name="description" rows="5" placeholder="Detailed description (Markdown supported)" required></textarea>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Submit Ticket</button>
+    <a href="/" class="btn btn-outline-secondary">Cancel</a>
+  </div>
+</form>
+` }) %>

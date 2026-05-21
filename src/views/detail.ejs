@@ -1,0 +1,54 @@
+<%- include('layout', { body: `
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Ticket #${ticket.id}</h2>
+  <a href="/" class="btn btn-outline-secondary">← Back to List</a>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between">
+    <span><strong>${ticket.subject}</strong></span>
+    <span class="badge badge-${ticket.status.toLowerCase().replace(' ', '')}">${ticket.status}</span>
+  </div>
+  <div class="card-body">
+    <div class="row mb-3">
+      <div class="col-md-3"><strong>Passenger:</strong> ${ticket.passengerName}</div>
+      <div class="col-md-3"><strong>Email:</strong> ${ticket.email}</div>
+      <div class="col-md-3"><strong>Booking:</strong> <code>${ticket.bookingRef}</code></div>
+      <div class="col-md-3"><strong>Flight:</strong> ${ticket.flightNumber}</div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-3"><strong>Category:</strong> <span class="badge bg-secondary">${ticket.category}</span></div>
+      <div class="col-md-3"><strong>Priority:</strong> <span class="priority-${ticket.priority.toLowerCase()}">${ticket.priority}</span></div>
+      <div class="col-md-3"><strong>Created:</strong> ${ticket.timeAgo}</div>
+    </div>
+    <hr>
+    <h5>Description</h5>
+    <div>${ticket.descriptionHtml}</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><strong>Update Status</strong></div>
+  <div class="card-body d-flex gap-2">
+    <form action="/tickets/${ticket.id}?_method=PUT" method="POST" class="d-inline">
+      <input type="hidden" name="status" value="Open">
+      <button class="btn btn-success btn-sm" ${ticket.status === 'Open' ? 'disabled' : ''}>Open</button>
+    </form>
+    <form action="/tickets/${ticket.id}?_method=PUT" method="POST" class="d-inline">
+      <input type="hidden" name="status" value="In Progress">
+      <button class="btn btn-warning btn-sm" ${ticket.status === 'In Progress' ? 'disabled' : ''}>In Progress</button>
+    </form>
+    <form action="/tickets/${ticket.id}?_method=PUT" method="POST" class="d-inline">
+      <input type="hidden" name="status" value="Resolved">
+      <button class="btn btn-info btn-sm" ${ticket.status === 'Resolved' ? 'disabled' : ''}>Resolved</button>
+    </form>
+    <form action="/tickets/${ticket.id}?_method=PUT" method="POST" class="d-inline">
+      <input type="hidden" name="status" value="Closed">
+      <button class="btn btn-secondary btn-sm" ${ticket.status === 'Closed' ? 'disabled' : ''}>Closed</button>
+    </form>
+    <form action="/tickets/${ticket.id}?_method=DELETE" method="POST" class="d-inline ms-auto">
+      <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this ticket?')">Delete</button>
+    </form>
+  </div>
+</div>
+` }) %>

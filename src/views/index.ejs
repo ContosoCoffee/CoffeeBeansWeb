@@ -1,0 +1,41 @@
+<%- include('layout', { body: `
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Support Tickets</h2>
+  <a href="/tickets/new" class="btn btn-primary">+ New Ticket</a>
+</div>
+
+${tickets.length === 0 ? '<div class="alert alert-info">No tickets yet. Create one to get started!</div>' : `
+<div class="table-responsive">
+  <table class="table table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Booking Ref</th>
+        <th>Passenger</th>
+        <th>Flight</th>
+        <th>Subject</th>
+        <th>Category</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${tickets.map(t => \`
+      <tr onclick="window.location='/tickets/\${t.id}'" style="cursor:pointer">
+        <td>\${t.id}</td>
+        <td><code>\${t.bookingRef}</code></td>
+        <td>\${t.passengerName}</td>
+        <td>\${t.flightNumber}</td>
+        <td>\${t.subject}</td>
+        <td><span class="badge bg-secondary">\${t.category}</span></td>
+        <td><span class="priority-\${t.priority.toLowerCase()}">\${t.priority}</span></td>
+        <td><span class="badge badge-\${t.status.toLowerCase().replace(' ', '')}">\${t.status}</span></td>
+        <td>\${t.timeAgo}</td>
+      </tr>
+      \`).join('')}
+    </tbody>
+  </table>
+</div>
+`}
+` }) %>
